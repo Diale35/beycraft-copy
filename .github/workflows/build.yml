@@ -11,6 +11,7 @@ jobs:
           java-version: '8'
       - name: Preparer le MDK Forge
         run: |
+          [ -d src ] || unzip -o toupies-de-forge-github.zip 'src/*'
           V=1.16.5-36.2.34
           curl -fL -o mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-mdk.zip
           unzip -q mdk.zip -d mdk
